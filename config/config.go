@@ -23,7 +23,7 @@ type Config struct {
 	Title   string `hcl:"title" envconfig:"BEBOP_TITLE"`
 
 	JWT struct {
-		Secret string `hcl:"secret" envconfig:"BEBOP_JWT_SECRET"`
+		Secret string `hcl:"secret" envconfig:"BEBOP_JWT_SECRET" json:"-"`
 	} `hcl:"jwt"`
 
 	FileStorage struct {
@@ -34,23 +34,22 @@ type Config struct {
 		} `hcl:"local"`
 
 		GoogleCloudStorage struct {
-			ServiceAccountFile string `hcl:"service_account_file" envconfig:"BEBOP_FILE_STORAGE_GCS_SERVICE_ACCOUNT_FILE"`
+			ServiceAccountFile string `hcl:"service_account_file" envconfig:"BEBOP_FILE_STORAGE_GCS_SERVICE_ACCOUNT_FILE" json:"-"`
 			Bucket             string `hcl:"bucket" envconfig:"BEBOP_FILE_STORAGE_GCS_BUCKET"`
 		} `hcl:"google_cloud_storage"`
 
 		AmazonS3 struct {
-			AccessKey string `hcl:"access_key" envconfig:"BEBOP_FILE_STORAGE_S3_ACCESS_KEY"`
-			SecretKey string `hcl:"secret_key" envconfig:"BEBOP_FILE_STORAGE_S3_SECRET_KEY"`
+			AccessKey string `hcl:"access_key" envconfig:"BEBOP_FILE_STORAGE_S3_ACCESS_KEY" json:"-"`
+			SecretKey string `hcl:"secret_key" envconfig:"BEBOP_FILE_STORAGE_S3_SECRET_KEY" json:"-"`
 			Region    string `hcl:"region" envconfig:"BEBOP_FILE_STORAGE_S3_REGION"`
 			Bucket    string `hcl:"bucket" envconfig:"BEBOP_FILE_STORAGE_S3_BUCKET"`
 		} `hcl:"amazon_s3"`
 
 		CovenantS3 struct {
 			Database  string `hcl:"database" envconfig:"BEBOP_STORE_COVENANTSQL_DATABASE"`
-			Config    string `hcl:"config" envconfig:"BEBOP_STORE_COVENANTSQL_CONFIG"`
-			MasterKey string `hcl:"masterkey" envconfig:"BEBOP_STORE_COVENANTSQL_MASTERKEY"`
+			Config    string `hcl:"config" envconfig:"BEBOP_STORE_COVENANTSQL_CONFIG" json:"-"`
+			MasterKey string `hcl:"masterkey" envconfig:"BEBOP_STORE_COVENANTSQL_MASTERKEY" json:"-"`
 		} `hcl:"covenant_s3"`
-
 	} `hcl:"file_storage"`
 
 	Store struct {
@@ -58,25 +57,25 @@ type Config struct {
 
 		CovenantSQL struct {
 			Database  string `hcl:"database" envconfig:"BEBOP_STORE_COVENANTSQL_DATABASE"`
-			Config    string `hcl:"config" envconfig:"BEBOP_STORE_COVENANTSQL_CONFIG"`
-			MasterKey string `hcl:"masterkey" envconfig:"BEBOP_STORE_COVENANTSQL_MASTERKEY"`
+			Config    string `hcl:"config" envconfig:"BEBOP_STORE_COVENANTSQL_CONFIG" json:"-"`
+			MasterKey string `hcl:"masterkey" envconfig:"BEBOP_STORE_COVENANTSQL_MASTERKEY" json:"-"`
 		} `hcl:"covenantsql"`
 	} `hcl:"store"`
 
 	OAuth struct {
 		Google struct {
 			ClientID string `hcl:"client_id" envconfig:"BEBOP_OAUTH_GOOGLE_CLIENT_ID"`
-			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_GOOGLE_SECRET"`
+			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_GOOGLE_SECRET" json:"-"`
 		} `hcl:"google"`
 
 		Facebook struct {
 			ClientID string `hcl:"client_id" envconfig:"BEBOP_OAUTH_FACEBOOK_CLIENT_ID"`
-			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_FACEBOOK_SECRET"`
+			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_FACEBOOK_SECRET" json:"-"`
 		} `hcl:"facebook"`
 
 		Github struct {
 			ClientID string `hcl:"client_id" envconfig:"BEBOP_OAUTH_GITHUB_CLIENT_ID"`
-			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_GITHUB_SECRET"`
+			Secret   string `hcl:"secret" envconfig:"BEBOP_OAUTH_GITHUB_SECRET" json:"-"`
 		} `hcl:"github"`
 	} `hcl:"oauth"`
 }
